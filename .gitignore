@@ -1,0 +1,16 @@
+# Ide
+.idea
+
+# Node
+node_modules
+*.log
+./cookies.json
+
+.env
+
+# Build artifacts
+target
+report
+./test-results/
+playwright/.cache/
+playwright-report

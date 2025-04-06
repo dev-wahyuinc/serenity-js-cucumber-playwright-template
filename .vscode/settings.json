@@ -1,0 +1,69 @@
+{
+    "prettier.useEditorConfig": false,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": true,
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit",
+        "source.fixAll.eslint": "explicit"
+    },
+    "search.exclude": {
+        "**/dist/": true,
+        "**/node_modules/": true,
+        "**/build/": true,
+        "**/coverage/": true,
+        "**/.git/": true,
+        "**/.DS_Store": true,
+        "**/.cache": true,
+        "**/.pnp.*": true,
+        "**/.yarn": true,
+        "**/yarn-error.log": true,
+        "**/yarn.lock": true
+    },
+    "eslint.validate": ["javascript", "typescript"],
+    "eslint.probe": [
+        "astro",
+        "javascript",
+        "typescript",
+        "html",
+        "mdx",
+        "vue",
+        "json",
+        "jsonc"
+    ],
+    "eslint.rules.customizations": [{ "rule": "'*", "severity": "warn" }],
+    "workbench.startupEditor": "readme",
+    "eslint.useFlatConfig": true,
+    "prettier.prettierPath": "./node_modules/prettier",
+    "prettier.configPath": ".prettierrc.json",
+    "cucumber.features": ["features/**/*.feature"],
+    "cucumber.glue": ["features/**/*.steps.ts"],
+    "cucumber.parameterTypes": [
+        { "name": "actor", "regexp": "[A-Z][a-z]+" },
+        { "name": "pronoun", "regexp": "he|she|they|his|her|their" }
+    ],
+    "mcp": {
+        "servers": {
+            "playwright": {
+                "command": "wsl",
+                "args": [
+                    "npx",
+                    "-y",
+                    "@executeautomation/playwright-mcp-server"
+                ]
+            },
+            "github": {
+                "command": "docker",
+                "args": [
+                    "run",
+                    "-i",
+                    "--rm",
+                    "-e",
+                    "GITHUB_PERSONAL_ACCESS_TOKEN",
+                    "mcp/github"
+                ],
+                "env": {}
+            }
+        }
+    }
+}
